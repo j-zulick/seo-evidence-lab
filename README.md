@@ -21,6 +21,15 @@ The walkthrough installs the pinned environment and writes reports to `demo-outp
 
 [Watch the recording](https://github.com/j-zulick/seo-evidence-lab/blob/v0.1.0/examples/walkthrough.webm) · [See the evaluation results](https://github.com/j-zulick/seo-evidence-lab/blob/v0.1.0/docs/EVALUATION.md) · [Review the release checks](https://github.com/j-zulick/seo-evidence-lab/actions/runs/42966824812)
 
+## Latest release: v0.2.4
+
+[v0.2.4](https://github.com/j-zulick/seo-evidence-lab/releases/tag/v0.2.4) makes the faceted evidence search available to agents and scripts. Both routes run locally over the frozen synthetic corpus, and every response carries provenance hashes and its coverage limits:
+
+- **MCP:** run `python -m seo_qa.timeline_mcp` and call the read-only `search_evidence` tool with a query and optional sources or versions.
+- **JSON:** with the local app running, open `/qa/evidence-search.json?q=noindex&source=fixture:publisher-a`.
+
+A lexical match does not prove a claim, and the MCP server is a local stdio tool, not a hosted service. The walkthrough above stays on v0.1.0.
+
 ## Current development
 
 The default branch extends the released audit workspace with a saved news-agent inbox, source-bound proposals for guidance changes, expanded replay criteria, lexical retrieval and a read-only MCP server for a selected dataset. Reviewers can inspect proposed changes before activating guidance. Live collection and guidance publication await separate acceptance.
