@@ -1,3 +1,14 @@
+# v0.3.0
+
+### Added
+- **Audit decision queue (`python -m seo_qa.audit_decision_queue CRAWL GRID`):** a priority grid over one imported `crawl-observations/v1` crawl. Each finding carries severity, affected count, declared importance, source quality, effort, owner and a recrawl trigger. A finding is scheduled only when every field is present and each evidence URL was observed in that crawl; anything else is held with its reasons and the smallest input that would unblock it. Held findings never enter the schedule, whatever their severity. Scheduled findings are ranked and the lowest-effort scheduled change is named. Synthetic `garden.test` fixtures, example output (`examples/audit-decision-queue.json`) and 11 focused tests.
+
+### Verification
+- Local fixture CI: 485 tests + 38 subtests passed; the CLI output over the garden fixtures is byte-identical to the example.
+
+### Boundaries
+- Ranks findings over one saved synthetic crawl only. It does not crawl, fetch or verify live pages, and a scheduled finding is a prioritisation, not proof the issue exists on a real site.
+
 # v0.2.4
 
 ### Added
