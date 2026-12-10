@@ -1,0 +1,126 @@
+{
+  "contract": "audit-decision-queue/v1",
+  "digest": "f5deb81b54353a93ffacfd4acbabcc6c551fc37a53ebedfa0cd2f6889f6aaf17",
+  "held": [
+    {
+      "affected": 0,
+      "decision": "HELD",
+      "declared_importance": "primary",
+      "effort": "m",
+      "id": "canonical-compost",
+      "issue": "Guide canonical points at a URL that was not crawled",
+      "owner": "seo-lead",
+      "reasons": [
+        "missing_evidence"
+      ],
+      "recrawl_trigger": {
+        "event": "after_template_deploy",
+        "expect": {
+          "canonical": "self"
+        }
+      },
+      "severity": "critical",
+      "source_quality": "complete",
+      "unblock": [
+        "attach the crawled URLs that show the issue"
+      ],
+      "unseen_urls": []
+    }
+  ],
+  "scheduled": [
+    {
+      "affected": 2,
+      "decision": "SCHEDULED",
+      "declared_importance": "supporting",
+      "effort": "s",
+      "evidence": [
+        {
+          "source_row": 4,
+          "status": 301,
+          "url": "https://garden.test/tools/"
+        },
+        {
+          "source_row": 5,
+          "status": 301,
+          "url": "https://garden.test/tools"
+        }
+      ],
+      "id": "redirect-loop-tools",
+      "issue": "/tools and /tools/ redirect to each other",
+      "owner": "platform",
+      "rank": 1,
+      "recrawl_trigger": {
+        "event": "after_redirect_rule_deploy",
+        "expect": {
+          "status": 200
+        },
+        "urls": [
+          "https://garden.test/tools/",
+          "https://garden.test/tools"
+        ]
+      },
+      "severity": "high",
+      "source_quality": "complete"
+    },
+    {
+      "affected": 2,
+      "decision": "SCHEDULED",
+      "declared_importance": "primary",
+      "effort": "xs",
+      "evidence": [
+        {
+          "source_row": 6,
+          "status": 200,
+          "url": "https://garden.test/seeds/tomato"
+        },
+        {
+          "source_row": 7,
+          "status": 200,
+          "url": "https://garden.test/seeds/bean"
+        }
+      ],
+      "id": "missing-title-seeds",
+      "issue": "Seed product pages have no title",
+      "owner": "content",
+      "rank": 2,
+      "recrawl_trigger": {
+        "event": "after_cms_publish",
+        "expect": {
+          "title": "present"
+        },
+        "urls": [
+          "https://garden.test/seeds/tomato",
+          "https://garden.test/seeds/bean"
+        ]
+      },
+      "severity": "medium",
+      "source_quality": "complete"
+    }
+  ],
+  "smallest_schedulable_change": {
+    "effort": "xs",
+    "id": "missing-title-seeds",
+    "owner": "content",
+    "rank": 2,
+    "recrawl_trigger": {
+      "event": "after_cms_publish",
+      "expect": {
+        "title": "present"
+      },
+      "urls": [
+        "https://garden.test/seeds/tomato",
+        "https://garden.test/seeds/bean"
+      ]
+    },
+    "urls": [
+      "https://garden.test/seeds/tomato",
+      "https://garden.test/seeds/bean"
+    ]
+  },
+  "source": {
+    "captured_at": "2026-01-08T10:00:00Z",
+    "contract": "crawl-observations/v1",
+    "source_hash": "75753ef293f480a3067ba1b753e16a3a0c5ea9aa6030e8c39fecc27806cd9a8c",
+    "source_ref": "fixture:garden-audit-queue/v1"
+  }
+}

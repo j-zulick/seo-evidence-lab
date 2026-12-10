@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "captured_at": "2026-01-08T10:00:00Z",
+    "complete": true,
+    "configuration_hash": "fixture-config",
+    "exclusions": [],
+    "rendering_mode": "raw",
+    "schema": "crawl-upload/v1",
+    "scope": [
+      "https://garden.test/"
+    ],
+    "source_ref": "fixture:garden-audit-queue/v1",
+    "source_type": "synthetic",
+    "tool_version": "fixture-1"
+  },
+  "pages": [
+    {
+      "page_type": "home",
+      "status": 200,
+      "title": "Garden",
+      "url": "https://garden.test/"
+    },
+    {
+      "page_type": "about",
+      "status": 200,
+      "title": "About",
+      "url": "https://garden.test/about"
+    },
+    {
+      "page_type": "category",
+      "redirect_url": "https://garden.test/tools",
+      "status": 301,
+      "title": "Tools",
+      "url": "https://garden.test/tools/"
+    },
+    {
+      "page_type": "category",
+      "redirect_url": "https://garden.test/tools/",
+      "status": 301,
+      "title": "Tools",
+      "url": "https://garden.test/tools"
+    },
+    {
+      "page_type": "product",
+      "status": 200,
+      "url": "https://garden.test/seeds/tomato"
+    },
+    {
+      "page_type": "product",
+      "status": 200,
+      "url": "https://garden.test/seeds/bean"
+    },
+    {
+      "canonical": "https://garden.test/guides/compost-2025",
+      "page_type": "guide",
+      "status": 200,
+      "title": "Compost guide",
+      "url": "https://garden.test/guides/compost"
+    }
+  ],
+  "schema": "crawl-upload/v1"
+}
