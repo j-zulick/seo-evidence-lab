@@ -1,0 +1,39 @@
+{
+  "schema": "audit-priority-grid/v1",
+  "note": "Original synthetic findings for the garden.test crawl. Severity, importance, quality and effort use the scales in seo_qa/audit_decision_queue.py.",
+  "findings": [
+    {
+      "id": "canonical-compost",
+      "issue": "Guide canonical points at a URL that was not crawled",
+      "severity": "critical",
+      "declared_importance": "primary",
+      "source_quality": "complete",
+      "effort": "m",
+      "owner": "seo-lead",
+      "recrawl_trigger": {"event": "after_template_deploy", "expect": {"canonical": "self"}},
+      "evidence": null
+    },
+    {
+      "id": "redirect-loop-tools",
+      "issue": "/tools and /tools/ redirect to each other",
+      "severity": "high",
+      "declared_importance": "supporting",
+      "source_quality": "complete",
+      "effort": "s",
+      "owner": "platform",
+      "recrawl_trigger": {"event": "after_redirect_rule_deploy", "expect": {"status": 200}},
+      "evidence": {"urls": ["https://garden.test/tools/", "https://garden.test/tools"]}
+    },
+    {
+      "id": "missing-title-seeds",
+      "issue": "Seed product pages have no title",
+      "severity": "medium",
+      "declared_importance": "primary",
+      "source_quality": "complete",
+      "effort": "xs",
+      "owner": "content",
+      "recrawl_trigger": {"event": "after_cms_publish", "expect": {"title": "present"}},
+      "evidence": {"urls": ["https://garden.test/seeds/tomato", "https://garden.test/seeds/bean"]}
+    }
+  ]
+}
