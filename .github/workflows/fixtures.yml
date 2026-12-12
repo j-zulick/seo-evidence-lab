@@ -9,10 +9,16 @@ permissions:
 jobs:
   fixtures:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python }}
       - run: ./setup/bootstrap_local.sh
+        env:
+          SEO_QA_BOOTSTRAP_PYTHON: python
       - run: ./setup/fixture_ci.sh
