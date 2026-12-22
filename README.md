@@ -23,7 +23,7 @@ The walkthrough installs the pinned environment and writes reports to `demo-outp
 
 ## Latest release: v0.3.0
 
-[v0.3.0](https://github.com/j-zulick/seo-evidence-lab/releases/tag/v0.3.0) adds an audit decision queue. It takes one saved crawl and ranks the fixes. Findings with missing fields, or with evidence URLs that are not in the crawl, are held with the reason. After the [local setup](LOCAL-SETUP.txt), run it on the bundled synthetic crawl:
+[v0.3.0](https://github.com/j-zulick/seo-evidence-lab/releases/tag/v0.3.0) adds an audit decision queue. It takes one saved crawl and a list of findings, and ranks the fixes. Findings with missing fields, or with evidence URLs that are not in the crawl, are held with the reason. After the [local setup](LOCAL-SETUP.txt), run it on the bundled synthetic crawl:
 
 ```sh
 .venv/bin/python -m seo_qa.audit_decision_queue fixtures/audit-queue/garden-crawl.json fixtures/audit-queue/garden-grid.json
