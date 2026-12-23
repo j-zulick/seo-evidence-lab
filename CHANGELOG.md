@@ -8,6 +8,7 @@
 
 ### Boundaries
 - Setup and dependency hashes only. The application code is the same as v0.3.0.
+- On Python 3.15, setup builds PyYAML and zstandard from source, so it needs a C compiler.
 
 # v0.3.0
 
