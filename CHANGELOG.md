@@ -1,3 +1,15 @@
+# v0.3.1
+
+### Changed
+- **Python 3.13, 3.14 and 3.15:** `setup/bootstrap_local.sh` accepts Python 3.12 to 3.15, and `requirements-runtime.lock` carries the hashes of every published file for the same pinned versions. Set `SEO_QA_BOOTSTRAP_PYTHON` to use one of them; the default is still `python3.12`.
+
+### Verification
+- Fixture CI passes on Python 3.12, 3.13, 3.14 and 3.15 (Linux x86_64).
+
+### Boundaries
+- Setup and dependency hashes only. The application code is the same as v0.3.0.
+- On Python 3.15, setup builds PyYAML and zstandard from source, so it needs a C compiler.
+
 # v0.3.0
 
 ### Added
