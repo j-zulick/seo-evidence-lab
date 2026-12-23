@@ -21,9 +21,17 @@ The walkthrough installs the pinned environment and writes reports to `demo-outp
 
 [Watch the recording](https://github.com/j-zulick/seo-evidence-lab/blob/v0.1.0/examples/walkthrough.webm) · [See the evaluation results](https://github.com/j-zulick/seo-evidence-lab/blob/v0.1.0/docs/EVALUATION.md) · [Review the release checks](https://github.com/j-zulick/seo-evidence-lab/actions/runs/42966824812)
 
-## Latest release: v0.2.4
+## Latest release: v0.3.0
 
-[v0.2.4](https://github.com/j-zulick/seo-evidence-lab/releases/tag/v0.2.4) makes the faceted evidence search available to agents and scripts. Both routes run locally over the frozen synthetic corpus, and every response carries provenance hashes and its coverage limits:
+[v0.3.0](https://github.com/j-zulick/seo-evidence-lab/releases/tag/v0.3.0) adds an audit decision queue. It takes one saved crawl and a list of findings, and ranks the fixes. Findings with missing fields, or with evidence URLs that are not in the crawl, are held with the reason. After the [local setup](LOCAL-SETUP.txt), run it on the bundled synthetic crawl:
+
+```sh
+.venv/bin/python -m seo_qa.audit_decision_queue fixtures/audit-queue/garden-crawl.json fixtures/audit-queue/garden-grid.json
+```
+
+A scheduled finding is a priority, not proof that the issue exists on a live site.
+
+[v0.2.4](https://github.com/j-zulick/seo-evidence-lab/releases/tag/v0.2.4) made the faceted evidence search available to agents and scripts. Both routes run locally over the frozen synthetic corpus, and every response carries provenance hashes and its coverage limits:
 
 - **MCP:** run `python -m seo_qa.timeline_mcp` and call the read-only `search_evidence` tool with a query and optional sources or versions.
 - **JSON:** with the local app running, open `/qa/evidence-search.json?q=noindex&source=fixture:publisher-a`.
