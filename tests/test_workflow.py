@@ -37,6 +37,12 @@ def test_new_run_is_created_executed_and_reported():
     assert given == {'requirement_id': 'r1'}
 
 
+def test_empty_run_id_creates_a_run():
+    store = Recorder()
+    assert build_workflow(store, 'inspector').invoke({'requirement_id': 'r1', 'run_id': None})['run_id'] == 'new-run'
+    assert store.calls[0] == ('create', 'r1')
+
+
 def test_given_run_is_resumed_not_created():
     store = Recorder()
     state = build_workflow(store, 'inspector').invoke({'requirement_id': 'r1', 'run_id': 'old-run'})

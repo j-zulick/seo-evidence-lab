@@ -10,7 +10,7 @@ The standard fixture walkthrough needs no live Ahrefs or model calls. Installing
 
 ## Known advisories in dependencies
 
-No package in `requirements-demo.lock` or `requirements-runtime.lock` had a published advisory when they were checked on 30 December 2026. `orjson` 3.13.0, which has critical advisories and no fixed version ([GHSA-x24x-6cph-g679](https://github.com/advisories/GHSA-x24x-6cph-g679)), was removed on that date together with LangGraph, the only dependency that needed it.
+No package in `requirements-demo.lock` or `requirements-runtime.lock` had a published advisory when they were checked on 30 December 2026. `orjson` 3.13.0, which has four advisories, one of them critical, and no fixed version ([GHSA-x24x-6cph-g679](https://github.com/advisories/GHSA-x24x-6cph-g679)), was removed on that date together with LangGraph, the only dependency that needed it. Release v0.3.1 and older still install it; use `main` or a later release.
 
 ## Reporting
 

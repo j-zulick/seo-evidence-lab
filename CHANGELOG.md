@@ -1,7 +1,7 @@
 # Unreleased
 
 ### Security
-- **`orjson` removed:** version 3.13.0 has critical memory-safety advisories and no fixed release. Only LangGraph needed it, and LangGraph only ran three fixed steps in order, so `seo_qa/workflow.py` now runs them directly. That removes 23 packages from `requirements-demo.lock`; inputs, stored records and reports are unchanged.
+- **`orjson` removed:** version 3.13.0 has four advisories, one of them critical, and no fixed release. Only LangGraph needed it, and LangGraph only ran three fixed steps in order, so `seo_qa/workflow.py` now runs them directly. That removes 23 packages from `requirements-demo.lock`; inputs, stored records and reports are unchanged.
 
 # v0.3.1
 
