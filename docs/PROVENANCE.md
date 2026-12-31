@@ -26,7 +26,7 @@ The technical review traced all 183 files in the initial Git import to the prese
 
 The inspected source/assets did not reveal an identified vendor source-code import requiring a new upstream license notice. This is not proof of legal ownership or an exhaustive code-similarity audit. The current Sweepr and Botworthy implementations were not obtained for comparison, and the Botworthy site could not be retrieved during the November 8 review. The published weights/profile remain attributed as a local methodological adaptation rather than the official scorer.
 
-The review inventories 72 pinned dependencies and their installed license metadata, with no bundled dependency environment in the public archive. [Dependency notices](../THIRD-PARTY-NOTICES.md). Source templates use system fonts; no downloaded font files or third-party image library are included. The walkthrough article and synthetic fixture assets trace to the preserved project source history.
+The review inventories 49 pinned dependencies and their installed license metadata, with no bundled dependency environment in the public archive. [Dependency notices](../THIRD-PARTY-NOTICES.md). Source templates use system fonts; no downloaded font files or third-party image library are included. The walkthrough article and synthetic fixture assets trace to the preserved project source history.
 
 The owner adopted MIT for project-owned code in the final publication approval, which also confirms authority to publish the supplied project source and assets. Neither attribution nor a new MIT notice grants rights over someone else's material. [License decision](../LICENSE-DECISION.txt).
 

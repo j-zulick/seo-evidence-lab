@@ -10,7 +10,7 @@ The standard fixture walkthrough needs no live Ahrefs or model calls. Installing
 
 ## Known advisories in dependencies
 
-`orjson` 3.13.0, in `requirements-demo.lock`, has published memory-safety and key-confusion advisories, one of them critical ([GHSA-x24x-6cph-g679](https://github.com/advisories/GHSA-x24x-6cph-g679)). No fixed version existed on 23 December 2026. It is installed only because LangGraph's SDK and LangSmith require it. This application never calls it directly, and `orjson.loads` and `orjson.dumps` were called zero times in the fixture tests and the fixture walkthrough. Turning on LangSmith tracing or connecting to a remote LangGraph server could use it, so leave both off until a fixed version is locked.
+No package in `requirements-demo.lock` or `requirements-runtime.lock` had a published advisory when they were checked on 30 December 2026. `orjson` 3.13.0, which has critical advisories and no fixed version ([GHSA-x24x-6cph-g679](https://github.com/advisories/GHSA-x24x-6cph-g679)), was removed on that date together with LangGraph, the only dependency that needed it.
 
 ## Reporting
 
